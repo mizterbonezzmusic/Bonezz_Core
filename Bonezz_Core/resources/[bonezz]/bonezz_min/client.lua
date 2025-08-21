@@ -1,0 +1,1 @@
+-- bonezz_min client placeholder

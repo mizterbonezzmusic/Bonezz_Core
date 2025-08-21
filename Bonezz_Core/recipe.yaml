@@ -1,0 +1,82 @@
+# Bonezz Core Recipe (pulls base cfx + QBCore + libs)
+$schema: "https://raw.githubusercontent.com/tabarra/txAdmin-recipe-schemas/master/fxmanifest/recipe.yaml"
+name: "Bonezz Bangerz – Core"
+version: "1.0.0"
+author: "mizterbonezzmusic"
+description: "Installs base cfx resources, QBCore, oxmysql, pma-voice, and copies server.cfg. Includes bonezz_min."
+
+server: "Bonezz Bangerz"
+
+tasks:
+  # Copy core repo resources (bonezz_min and server.cfg)
+  - action: download_github
+    src: "mizterbonezzmusic/BonezzBangerz_PlugAndPlayRepo"
+    ref: "main"
+    subpath: "server-data/server.cfg"
+    dest: "server.cfg"
+
+  - action: download_github
+    src: "mizterbonezzmusic/BonezzBangerz_PlugAndPlayRepo"
+    ref: "main"
+    subpath: "resources/[bonezz]/bonezz_min"
+    dest: "resources/[bonezz]/bonezz_min"
+
+  # Base cfx resources
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[gameplay]/chat"
+    dest: "resources/[cfx-default]/chat"
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[gameplay]/spawnmanager"
+    dest: "resources/[cfx-default]/spawnmanager"
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[managers]/mapmanager"
+    dest: "resources/[cfx-default]/mapmanager"
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[system]/hardcap"
+    dest: "resources/[cfx-default]/hardcap"
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[system]/sessionmanager"
+    dest: "resources/[cfx-default]/sessionmanager"
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[system]/baseevents"
+    dest: "resources/[cfx-default]/baseevents"
+  - action: download_github
+    src: "citizenfx/cfx-server-data"
+    ref: "master"
+    subpath: "resources/[gamemodes]/basic-gamemode"
+    dest: "resources/[cfx-default]/basic-gamemode"
+
+  # QBCore + libs
+  - action: download_github
+    src: "qbcore-framework/qb-core"
+    ref: "main"
+    dest: "resources/[qb]/qb-core"
+  - action: download_github
+    src: "qbcore-framework/qb-inventory"
+    ref: "main"
+    dest: "resources/[qb]/qb-inventory"
+  - action: download_github
+    src: "qbcore-framework/qb-target"
+    ref: "main"
+    dest: "resources/[qb]/qb-target"
+
+  - action: download_github
+    src: "overextended/oxmysql"
+    ref: "main"
+    dest: "resources/[standalone]/oxmysql"
+  - action: download_github
+    src: "AvarianKnight/pma-voice"
+    ref: "main"
+    dest: "resources/[standalone]/pma-voice"
